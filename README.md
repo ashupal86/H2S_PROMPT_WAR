@@ -2,10 +2,12 @@
 
 > A smart, node-based, psychologically-driven civic education assistant for India's democracy.
 
-[![Deployed on Cloud Run](https://img.shields.io/badge/Cloud_Run-Deployed-4285F4?logo=google-cloud)](https://cloud.google.com/run)
+[![Live on Cloud Run](https://img.shields.io/badge/Cloud_Run-LIVE-4285F4?logo=google-cloud)](https://election-edu-745089147103.asia-south1.run.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Node 20](https://img.shields.io/badge/Node-20_LTS-339933?logo=node.js)](https://nodejs.org)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev)
+
+> 🔗 **Live URL:** https://election-edu-745089147103.asia-south1.run.app
 
 ---
 
