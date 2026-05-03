@@ -1,0 +1,448 @@
+{
+  "modules": [
+    {
+      "id": "intro",
+      "title": "Introduction to Elections",
+      "description": "Understand why elections matter and how democracy works.",
+      "icon": "🗳️",
+      "color": "#16a34a",
+      "xp": 100,
+      "estimatedMinutes": 8,
+      "startNode": "intro_welcome"
+    },
+    {
+      "id": "registration",
+      "title": "Voter Registration",
+      "description": "Learn how to register as a voter and check your status.",
+      "icon": "📋",
+      "color": "#2563eb",
+      "xp": 150,
+      "estimatedMinutes": 10,
+      "startNode": "reg_intro"
+    },
+    {
+      "id": "candidates",
+      "title": "Candidates & Campaigns",
+      "description": "How candidates are selected and what campaigns look like.",
+      "icon": "🎤",
+      "color": "#7c3aed",
+      "xp": 120,
+      "estimatedMinutes": 9,
+      "startNode": "cand_intro"
+    },
+    {
+      "id": "voting",
+      "title": "Voting Simulation",
+      "description": "Experience the EVM voting process step by step.",
+      "icon": "🖱️",
+      "color": "#f97316",
+      "xp": 200,
+      "estimatedMinutes": 12,
+      "startNode": "vote_intro"
+    },
+    {
+      "id": "results",
+      "title": "Counting & Results",
+      "description": "See how votes are counted and results declared.",
+      "icon": "📊",
+      "color": "#0891b2",
+      "xp": 130,
+      "estimatedMinutes": 7,
+      "startNode": "result_intro"
+    }
+  ],
+  "nodes": {
+    "intro_welcome": {
+      "id": "intro_welcome",
+      "moduleId": "intro",
+      "type": "info",
+      "title": "You're About to Change History",
+      "content": "Every great democracy was built by citizens who chose to participate. Today, that citizen is **you**.",
+      "icon": "🌟",
+      "identity": "You are a responsible citizen of India.",
+      "socialProof": "9.3 crore first-time voters participated in 2024 elections.",
+      "next": ["intro_what_is_election"],
+      "xp": 10
+    },
+    "intro_what_is_election": {
+      "id": "intro_what_is_election",
+      "moduleId": "intro",
+      "type": "info",
+      "title": "What is an Election?",
+      "content": "An election is the process where citizens **choose their representatives** — the people who will make laws and govern the country on their behalf.",
+      "icon": "🏛️",
+      "fact": "India conducts the world's largest democratic election.",
+      "next": ["intro_why_vote"],
+      "xp": 10
+    },
+    "intro_why_vote": {
+      "id": "intro_why_vote",
+      "moduleId": "intro",
+      "type": "info",
+      "title": "Why Your Vote Matters",
+      "content": "In 2019, 48 Lok Sabha seats were decided by **less than 1000 votes**. One vote can — and does — change governments.",
+      "icon": "⚖️",
+      "identity": "Your single vote has the power to shift the future.",
+      "next": ["intro_quiz_1"],
+      "xp": 10
+    },
+    "intro_quiz_1": {
+      "id": "intro_quiz_1",
+      "moduleId": "intro",
+      "type": "quiz",
+      "title": "Quick Check! 🎯",
+      "question": "What is the primary purpose of an election?",
+      "options": [
+        { "id": "a", "text": "To choose popular celebrities", "correct": false },
+        { "id": "b", "text": "To select representatives who govern on behalf of citizens", "correct": true },
+        { "id": "c", "text": "To decide sports team captains", "correct": false },
+        { "id": "d", "text": "To organize festivals", "correct": false }
+      ],
+      "explanation": "Elections are the cornerstone of democracy — citizens choose who represents their interests in government.",
+      "next": ["intro_types"],
+      "xp": 25
+    },
+    "intro_types": {
+      "id": "intro_types",
+      "moduleId": "intro",
+      "type": "timeline",
+      "title": "Types of Elections in India",
+      "content": "India holds several types of elections at different levels of government.",
+      "items": [
+        { "label": "General Election (Lok Sabha)", "desc": "Every 5 years — choose 543 MPs who form the central government.", "icon": "🏛️", "year": "National Level" },
+        { "label": "State Assembly (Vidhan Sabha)", "desc": "Choose MLAs who form state governments.", "icon": "🏢", "year": "State Level" },
+        { "label": "Local Body Elections", "desc": "Elect mayors, panchayat heads, and councillors.", "icon": "🏘️", "year": "Local Level" },
+        { "label": "Rajya Sabha", "desc": "Upper house members elected by state assemblies.", "icon": "📜", "year": "Indirect" }
+      ],
+      "next": ["intro_eci"],
+      "xp": 15
+    },
+    "intro_eci": {
+      "id": "intro_eci",
+      "moduleId": "intro",
+      "type": "info",
+      "title": "The Election Commission of India",
+      "content": "The **Election Commission of India (ECI)** is an independent constitutional authority. It conducts, monitors, and supervises all elections in India — completely free from government interference.",
+      "icon": "🦅",
+      "fact": "The ECI was established on January 25, 1950 — one day before the Indian Republic was born.",
+      "next": ["intro_complete"],
+      "xp": 15
+    },
+    "intro_complete": {
+      "id": "intro_complete",
+      "moduleId": "intro",
+      "type": "completion",
+      "title": "Module Complete! 🎉",
+      "content": "You've unlocked the foundation of democracy. You're now an **Election Aware** citizen!",
+      "badge": "🏅 Democracy Foundation",
+      "nextModule": "registration",
+      "xp": 15
+    },
+
+    "reg_intro": {
+      "id": "reg_intro",
+      "moduleId": "registration",
+      "type": "info",
+      "title": "Your Voter ID is Your Voice",
+      "content": "Voter Registration is the first step to participating in democracy. Without it, your vote cannot be counted.",
+      "icon": "📋",
+      "identity": "Every registered voter strengthens democracy.",
+      "next": ["reg_eligibility"],
+      "xp": 10
+    },
+    "reg_eligibility": {
+      "id": "reg_eligibility",
+      "moduleId": "registration",
+      "type": "info",
+      "title": "Are You Eligible?",
+      "content": "To vote in India you must be:\n• **18 years or older** on the qualifying date\n• A **citizen of India**\n• A **resident** of the constituency",
+      "icon": "✅",
+      "socialProof": "Over 96 crore voters are registered in India.",
+      "next": ["reg_documents"],
+      "xp": 10
+    },
+    "reg_documents": {
+      "id": "reg_documents",
+      "moduleId": "registration",
+      "type": "info",
+      "title": "Documents You Need",
+      "content": "Gather these documents before applying:",
+      "icon": "📄",
+      "checklist": [
+        "Proof of Age (Aadhaar, Birth Certificate, Passport)",
+        "Proof of Address (Aadhaar, Utility Bill, Bank Passbook)",
+        "Recent Passport-size Photo",
+        "Aadhaar Number (optional but helpful)"
+      ],
+      "next": ["reg_how_to"],
+      "xp": 10
+    },
+    "reg_how_to": {
+      "id": "reg_how_to",
+      "moduleId": "registration",
+      "type": "timeline",
+      "title": "How to Register — Step by Step",
+      "items": [
+        { "label": "Visit voters.eci.gov.in", "desc": "The official ECI voter portal", "icon": "🌐", "year": "Step 1" },
+        { "label": "Fill Form 6", "desc": "Online application for new voter registration", "icon": "📝", "year": "Step 2" },
+        { "label": "Upload Documents", "desc": "Age proof + address proof + photo", "icon": "📎", "year": "Step 3" },
+        { "label": "Get Acknowledgement", "desc": "Save your reference number", "icon": "🔖", "year": "Step 4" },
+        { "label": "Receive Voter ID", "desc": "Physical EPIC card or digital on DigiLocker", "icon": "🪪", "year": "Step 5" }
+      ],
+      "next": ["reg_quiz"],
+      "xp": 15
+    },
+    "reg_quiz": {
+      "id": "reg_quiz",
+      "moduleId": "registration",
+      "type": "quiz",
+      "title": "Registration Challenge 🧠",
+      "question": "What is the minimum age to register as a voter in India?",
+      "options": [
+        { "id": "a", "text": "16 years", "correct": false },
+        { "id": "b", "text": "18 years", "correct": true },
+        { "id": "c", "text": "21 years", "correct": false },
+        { "id": "d", "text": "25 years", "correct": false }
+      ],
+      "explanation": "You must be 18 years old on the qualifying date (January 1st of the year of revision) to register as a voter.",
+      "next": ["reg_complete"],
+      "xp": 30
+    },
+    "reg_complete": {
+      "id": "reg_complete",
+      "moduleId": "registration",
+      "type": "completion",
+      "title": "Registered! You're Empowered 💪",
+      "content": "You now know how to exercise your democratic right. Register today at voters.eci.gov.in",
+      "badge": "🗳️ Registration Ready",
+      "nextModule": "candidates",
+      "xp": 25
+    },
+
+    "cand_intro": {
+      "id": "cand_intro",
+      "moduleId": "candidates",
+      "type": "info",
+      "title": "Who Are These People Asking for Your Vote?",
+      "content": "Candidates are citizens — just like you — who seek to represent their constituency in parliament or assembly.",
+      "icon": "🎤",
+      "identity": "Understanding candidates helps you vote with wisdom.",
+      "next": ["cand_nomination"],
+      "xp": 10
+    },
+    "cand_nomination": {
+      "id": "cand_nomination",
+      "moduleId": "candidates",
+      "type": "timeline",
+      "title": "How a Candidate Gets on the Ballot",
+      "items": [
+        { "label": "File Nomination", "desc": "Submit Form 2B to the Returning Officer with nomination papers", "icon": "📋", "year": "Day 1" },
+        { "label": "Security Deposit", "desc": "₹25,000 for general seats, ₹12,500 for SC/ST seats", "icon": "💰", "year": "Day 1" },
+        { "label": "Scrutiny", "desc": "Returning Officer checks eligibility and papers", "icon": "🔍", "year": "Day 3" },
+        { "label": "Withdrawal Deadline", "desc": "Candidates can withdraw up to 2 weeks before polling", "icon": "📅", "year": "Day 15" },
+        { "label": "Symbol Allotment", "desc": "Party symbols assigned; independents get from approved list", "icon": "🏷️", "year": "Day 16" }
+      ],
+      "next": ["cand_parties"],
+      "xp": 15
+    },
+    "cand_parties": {
+      "id": "cand_parties",
+      "moduleId": "candidates",
+      "type": "info",
+      "title": "Political Parties & Symbols",
+      "content": "Political parties compete under **recognized symbols** registered with the ECI. National parties get permanent symbols. State parties get state-specific symbols. Independents pick from a list.",
+      "icon": "🏳️",
+      "fact": "India has 6 National Parties and 54 State Parties as of 2024.",
+      "next": ["cand_mcc"],
+      "xp": 10
+    },
+    "cand_mcc": {
+      "id": "cand_mcc",
+      "moduleId": "candidates",
+      "type": "info",
+      "title": "The Model Code of Conduct",
+      "content": "Once elections are announced, all candidates and parties must follow the **Model Code of Conduct (MCC)** — rules that ensure fair campaigning:\n• No use of government resources for campaigns\n• No hate speech or communal propaganda\n• No voter bribery",
+      "icon": "⚖️",
+      "next": ["cand_quiz"],
+      "xp": 10
+    },
+    "cand_quiz": {
+      "id": "cand_quiz",
+      "moduleId": "candidates",
+      "type": "quiz",
+      "title": "Candidate Knowledge Check 🎯",
+      "question": "What is the security deposit for a general Lok Sabha seat?",
+      "options": [
+        { "id": "a", "text": "₹10,000", "correct": false },
+        { "id": "b", "text": "₹50,000", "correct": false },
+        { "id": "c", "text": "₹25,000", "correct": true },
+        { "id": "d", "text": "₹1,00,000", "correct": false }
+      ],
+      "explanation": "The security deposit for a general category candidate in Lok Sabha is ₹25,000. It is forfeited if they get less than 1/6th of votes polled.",
+      "next": ["cand_complete"],
+      "xp": 30
+    },
+    "cand_complete": {
+      "id": "cand_complete",
+      "moduleId": "candidates",
+      "type": "completion",
+      "title": "You're a Campaign Expert! 🎖️",
+      "content": "You understand how candidates are nominated and how campaigns work. Vote with knowledge!",
+      "badge": "🎖️ Campaign Scholar",
+      "nextModule": "voting",
+      "xp": 25
+    },
+
+    "vote_intro": {
+      "id": "vote_intro",
+      "moduleId": "voting",
+      "type": "info",
+      "title": "The Most Powerful 30 Seconds of Your Year",
+      "content": "Casting your vote takes less than 30 seconds — but it shapes the next 5 years of governance. Let's walk through exactly what happens inside a polling booth.",
+      "icon": "🖱️",
+      "identity": "Your vote is secret, sacred, and sovereign.",
+      "next": ["vote_booth_intro"],
+      "xp": 10
+    },
+    "vote_booth_intro": {
+      "id": "vote_booth_intro",
+      "moduleId": "voting",
+      "type": "info",
+      "title": "Inside the Polling Booth",
+      "content": "Polling booths are set up in schools, community halls, and government buildings. Each booth serves around **1,500 voters**.",
+      "icon": "🏫",
+      "checklist": [
+        "Bring your Voter ID (EPIC) or any approved photo ID",
+        "Find your booth at voters.eci.gov.in",
+        "Check your name on the electoral roll",
+        "Arrive during polling hours (7 AM – 6 PM)"
+      ],
+      "next": ["vote_process"],
+      "xp": 10
+    },
+    "vote_process": {
+      "id": "vote_process",
+      "moduleId": "voting",
+      "type": "timeline",
+      "title": "Step-by-Step: Voting Day",
+      "items": [
+        { "label": "Arrive & Queue", "desc": "Join the line at your assigned polling booth", "icon": "🚶", "year": "Step 1" },
+        { "label": "Identity Verification", "desc": "Officials check your name on electoral roll and verify ID", "icon": "🪪", "year": "Step 2" },
+        { "label": "Ink Mark", "desc": "Indelible ink applied to your left index finger — prevents double voting", "icon": "✏️", "year": "Step 3" },
+        { "label": "Enter Voting Compartment", "desc": "Enter the private voting compartment alone", "icon": "🚪", "year": "Step 4" },
+        { "label": "Cast Your Vote on EVM", "desc": "Press the button next to your chosen candidate", "icon": "🖱️", "year": "Step 5" },
+        { "label": "VVPAT Slip", "desc": "A paper slip shows your vote for 7 seconds for verification", "icon": "🧾", "year": "Step 6" }
+      ],
+      "next": ["vote_simulation"],
+      "xp": 20
+    },
+    "vote_simulation": {
+      "id": "vote_simulation",
+      "moduleId": "voting",
+      "type": "simulation",
+      "title": "Try It! — EVM Simulator",
+      "content": "This is what an Electronic Voting Machine looks like. Press a button to cast your vote!",
+      "simulationType": "evm",
+      "candidates": [
+        { "id": "c1", "name": "Ananya Sharma", "party": "Progressive Party", "symbol": "🌿" },
+        { "id": "c2", "name": "Rajesh Kumar", "party": "National Front", "symbol": "🦁" },
+        { "id": "c3", "name": "Priya Nair", "party": "People's Alliance", "symbol": "🌸" },
+        { "id": "c4", "name": "Mohammed Iqbal", "party": "United Democrats", "symbol": "⭐" },
+        { "id": "c5", "name": "NOTA", "party": "None of the Above", "symbol": "✗" }
+      ],
+      "next": ["vote_quiz"],
+      "xp": 50
+    },
+    "vote_quiz": {
+      "id": "vote_quiz",
+      "moduleId": "voting",
+      "type": "quiz",
+      "title": "EVM Knowledge Test 🧠",
+      "question": "What does VVPAT stand for?",
+      "options": [
+        { "id": "a", "text": "Voter Verified Paper Audit Trail", "correct": true },
+        { "id": "b", "text": "Valid Vote Paper Authentication Tool", "correct": false },
+        { "id": "c", "text": "Verified Voting Print Audit Technology", "correct": false },
+        { "id": "d", "text": "Voter Verification and Privacy Assessment Tool", "correct": false }
+      ],
+      "explanation": "VVPAT (Voter Verified Paper Audit Trail) shows a paper slip of your vote for 7 seconds after you press the EVM button, allowing you to verify your vote was correctly recorded.",
+      "next": ["vote_complete"],
+      "xp": 30
+    },
+    "vote_complete": {
+      "id": "vote_complete",
+      "moduleId": "voting",
+      "type": "completion",
+      "title": "You Just Voted! 🗳️",
+      "content": "You've experienced the complete voting process. You're ready for election day. Your ink mark is a badge of honor!",
+      "badge": "🗳️ First Voter",
+      "nextModule": "results",
+      "xp": 30
+    },
+
+    "result_intro": {
+      "id": "result_intro",
+      "moduleId": "results",
+      "type": "info",
+      "title": "The Day Democracy Speaks",
+      "content": "Counting Day is when millions of votes are tallied — and a government is born. It's one of the most transparent processes in the world.",
+      "icon": "📊",
+      "socialProof": "Over 5 lakh counting staff manage the process across India.",
+      "next": ["result_process"],
+      "xp": 10
+    },
+    "result_process": {
+      "id": "result_process",
+      "moduleId": "results",
+      "type": "timeline",
+      "title": "How Votes Are Counted",
+      "items": [
+        { "label": "Sealing & Storage", "desc": "EVMs are sealed and stored in secure strongrooms after polling", "icon": "🔒", "year": "Post-poll" },
+        { "label": "Counting Day", "desc": "Usually 2-3 days after polling ends. Conducted at designated counting centres", "icon": "📅", "year": "Day D" },
+        { "label": "Postal Ballot First", "desc": "Postal ballots (armed forces, elderly) are counted first", "icon": "✉️", "year": "Morning" },
+        { "label": "EVM Round-by-Round", "desc": "Each EVM counted separately. Results updated every round", "icon": "🔄", "year": "Rounds" },
+        { "label": "Trend vs Result", "desc": "Initial trends flash, final results declared round by round", "icon": "📈", "year": "Results" },
+        { "label": "Winner Declared", "desc": "Returning Officer declares winner, issues certificate", "icon": "🏆", "year": "Final" }
+      ],
+      "next": ["result_majority"],
+      "xp": 20
+    },
+    "result_majority": {
+      "id": "result_majority",
+      "moduleId": "results",
+      "type": "info",
+      "title": "Simple Majority: First Past the Post",
+      "content": "India uses the **First Past the Post (FPTP)** system. The candidate with the **most votes** in a constituency wins — even without 50%+1. The party that wins **272+ of 543** Lok Sabha seats forms the government.",
+      "icon": "🏆",
+      "fact": "In 1984, Congress won 414 seats — the largest Lok Sabha majority ever.",
+      "next": ["result_quiz"],
+      "xp": 15
+    },
+    "result_quiz": {
+      "id": "result_quiz",
+      "moduleId": "results",
+      "type": "quiz",
+      "title": "Results Mastery Quiz 🎯",
+      "question": "How many Lok Sabha seats are needed for a simple majority?",
+      "options": [
+        { "id": "a", "text": "200", "correct": false },
+        { "id": "b", "text": "250", "correct": false },
+        { "id": "c", "text": "272", "correct": true },
+        { "id": "d", "text": "300", "correct": false }
+      ],
+      "explanation": "The Lok Sabha has 543 elected seats. A party needs 272 seats (50%+1 = simple majority) to form a government without relying on coalition partners.",
+      "next": ["result_complete"],
+      "xp": 30
+    },
+    "result_complete": {
+      "id": "result_complete",
+      "moduleId": "results",
+      "type": "completion",
+      "title": "🎓 Responsible Voter — Certified!",
+      "content": "You've completed all 5 modules. You understand elections from registration to results. You are now a **Responsible Voter**.",
+      "badge": "🎓 Responsible Voter",
+      "nextModule": null,
+      "xp": 50
+    }
+  }
+}
