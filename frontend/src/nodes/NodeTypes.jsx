@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { useStore } from '../store/useStore';
 import { IdentityAffirmation, FactBox, Checklist, SocialProofBanner } from '../components/UI';
+
+const Certificate = lazy(() => import('../components/Certificate'));
 
 // ─── Markdown-lite renderer ───────────────────────────────────────────────────
 function RenderContent({ text }) {
@@ -368,41 +370,65 @@ export function SimulationNode({ node, onNext }) {
 export function CompletionNode({ node, onNext, onNavigateModule }) {
   const completeNode = useStore(s => s.completeNode);
   const isComplete = useStore(s => s.isNodeComplete(node.id));
+  const [showCert, setShowCert] = useState(false);
+  const isFinal = !node.nextModule;
 
   const handleComplete = async () => {
     if (!isComplete) await completeNode(node.id, node.xp || 25, node.badge);
     if (node.nextModule && onNavigateModule) {
       onNavigateModule(node.nextModule);
     } else {
-      onNext?.(null);
+      setShowCert(true); // final module → show certificate
     }
   };
 
   return (
-    <div className="space-y-6 animate-bounce-in text-center">
-      <div className="text-7xl">🎉</div>
-      <div>
-        <div className="section-label mb-2">Module Complete</div>
-        <h2 className="text-2xl font-bold text-gray-900">{node.title}</h2>
-      </div>
-      <div className="card p-6 space-y-4">
-        <p className="text-gray-700">{node.content}</p>
-        {node.badge && (
-          <div className="flex flex-col items-center gap-2 py-4">
-            <span className="text-5xl animate-bounce-in">{node.badge.split(' ')[0]}</span>
-            <span className="font-bold text-gray-800">{node.badge}</span>
-            <span className="badge-green">Badge Unlocked!</span>
+    <>
+      {/* Certificate modal — lazy loaded */}
+      <Suspense fallback={null}>
+        <Certificate
+          visible={showCert}
+          onClose={() => { setShowCert(false); onNext?.(null); }}
+        />
+      </Suspense>
+
+      <div className="space-y-6 animate-bounce-in text-center">
+        <div className="text-7xl">{isFinal ? '🎓' : '🎉'}</div>
+        <div>
+          <div className="section-label mb-2">
+            {isFinal ? 'All Modules Complete!' : 'Module Complete'}
           </div>
-        )}
-        <div className="flex items-center justify-center gap-2 text-saffron-600 font-bold text-lg">
-          <span>⚡</span>
-          <span>+{node.xp || 25} XP Earned</span>
+          <h2 className="text-2xl font-bold text-gray-900">{node.title}</h2>
+        </div>
+
+        <div className="card p-6 space-y-4">
+          <p className="text-gray-700">{node.content}</p>
+          {node.badge && (
+            <div className="flex flex-col items-center gap-2 py-4">
+              <span className="text-5xl animate-bounce-in">{node.badge.split(' ')[0]}</span>
+              <span className="font-bold text-gray-800">{node.badge}</span>
+              <span className="badge-green">Badge Unlocked!</span>
+            </div>
+          )}
+          <div className="flex items-center justify-center gap-2 text-saffron-600 font-bold text-lg">
+            <span>⚡</span>
+            <span>+{node.xp || 25} XP Earned</span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3 items-center">
+          <button onClick={handleComplete} className="btn-primary text-base px-8 py-4 w-full justify-center">
+            {node.nextModule
+              ? `Next: ${node.nextModule.replace(/_/g, ' ')} →`
+              : '🎓 Get Your Certificate'}
+          </button>
+          {isFinal && (
+            <button onClick={() => onNext?.(null)} className="btn-ghost text-sm">
+              Skip to Dashboard →
+            </button>
+          )}
         </div>
       </div>
-
-      <button onClick={handleComplete} className="btn-primary text-base px-8 py-4">
-        {node.nextModule ? `Next Module: ${node.nextModule.replace('_', ' ')} →` : '🎓 View Dashboard'}
-      </button>
-    </div>
+    </>
   );
 }

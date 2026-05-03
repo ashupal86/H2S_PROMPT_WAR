@@ -104,7 +104,7 @@ function Sidebar({ module, currentNodeId, completedNodes, onSelectNode, sidebarO
 export default function ModulePage() {
   const { moduleId } = useParams();
   const navigate = useNavigate();
-  const { completedNodes, xpAnimation, newBadge, onboardingComplete } = useStore();
+  const { completedNodes, xpAnimation, newBadge, onboardingComplete, totalXP } = useStore();
   const navigateToNode = useStore(s => s.navigateToNode);
 
   useEffect(() => {
@@ -114,6 +114,16 @@ export default function ModulePage() {
   const module = nodesData.modules.find(m => m.id === moduleId);
   const [currentNodeId, setCurrentNodeId] = useState(module?.startNode || null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // ─── KEY FIX: reset node state whenever the module changes ───────────────
+  useEffect(() => {
+    const mod = nodesData.modules.find(m => m.id === moduleId);
+    if (mod) {
+      setCurrentNodeId(mod.startNode);
+      setSidebarOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [moduleId]);
 
   if (!module) {
     return (
@@ -146,7 +156,7 @@ export default function ModulePage() {
   return (
     <div className="min-h-screen bg-bg flex flex-col">
       {/* XP / Badge toasts */}
-      <XPToast xp={useStore.getState().completedNodes.length > 0 ? 10 : 0} visible={xpAnimation} />
+      <XPToast xp={totalXP} visible={xpAnimation} />
       <BadgeToast badge={newBadge} visible={!!newBadge} />
 
       {/* Top bar */}

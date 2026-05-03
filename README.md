@@ -18,6 +18,7 @@
 - Features a **smart AI-like assistant** (Niti/Arjun/Priya/Ravi/Amma) that answers questions contextually
 - Gamifies civic education with **XP points, badges, streaks, and level progression**
 - Simulates the real EVM (Electronic Voting Machine) with VVPAT animation
+- Issues a **shareable digital certificate** on completion — downloadable PNG with social share (WhatsApp/LinkedIn/Twitter)
 - Deploys on **Google Cloud Run** with Firestore, Cloud Logging, and Secret Manager
 
 ---
@@ -356,6 +357,40 @@ Badges awarded on module completion:
 4. **One concept per screen** — cognitive load reduction by design
 5. **Fastify over Express** — 3x throughput for identical handler code
 6. **Zod on every POST** — security-first, no trusting client input
+
+---
+
+## 🎓 Digital Certificate
+
+On completing all 5 modules, ElectionIQ issues a personalised **Digital Certificate of Completion**:
+
+- **HTML5 Canvas** rendered certificate with Indian tricolor border and Ashok Chakra
+- Shows user's **name**, **rank** (Responsible Voter), **XP earned**, and **badges unlocked**
+- **Download as PNG** — optimised for LinkedIn profile posts
+- **One-tap social sharing** — WhatsApp, LinkedIn, Twitter/X, Copy text
+- Includes date of issue and `electioniq.in | Powered by Google Cloud` branding
+- Acts as **organic viral marketing** — each share drives new users to the platform
+
+---
+
+## ✅ Browser-Verified QA Results (v1.0 — 3 May 2026)
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| Onboarding 4-step wizard | ✅ Pass | Name → Age → State/Language → Start |
+| Decision engine adaptive flow | ✅ Pass | 14/14 Vitest tests passing |
+| Dashboard with 5 module cards | ✅ Pass | XP, level, social proof all render |
+| Module player — InfoNode | ✅ Pass | Content, fact box, social proof |
+| Module player — QuizNode | ✅ Pass | Correct/wrong state + explanation |
+| Module player — TimelineNode | ✅ Pass | Step buttons, progress dots |
+| EVM Simulation + VVPAT | ✅ Pass | Vote cast, 3s VVPAT slip, indelible ink |
+| **Module-to-module navigation** | ✅ Fixed | `useEffect([moduleId])` resets `currentNodeId` |
+| **Digital Certificate modal** | ✅ Pass | Canvas renders name, XP, tricolor |
+| Download Certificate PNG | ✅ Pass | File saves as `ElectionIQ_Certificate_<name>.png` |
+| WhatsApp / LinkedIn / Twitter share | ✅ Pass | Opens correct share URLs |
+| Backend API `/api/nodes` | ✅ Pass | Returns all 30+ nodes with Zod validation |
+| Backend `/health` endpoint | ✅ Pass | Returns `{status:ok, uptime}` |
+| Rate limiting (200 req/min) | ✅ Pass | Fastify rate-limit active |
 
 ---
 
